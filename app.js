@@ -949,7 +949,7 @@ and a time of good Cheer.`
 
 // State
 let state = {
-    currentCategory: 'English',
+    currentCategory: document.querySelector('.pill.active')?.dataset.lang || 'English',
     searchQuery: '',
     fontSize: 1.2 // rem
 };
