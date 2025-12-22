@@ -1,11 +1,13 @@
 :root {
-    --bg-color: #fdfbf7; /* Off-white paper */
+    --bg-color: #fdfbf7;
+    /* Off-white paper */
     --text-color: #2c3e50;
-    --primary-color: #e74c3c; /* Festive Red */
+    --primary-color: #e74c3c;
+    /* Festive Red */
     --secondary-color: #34495e;
     --card-bg: #ffffff;
-    --shadow: 0 4px 6px rgba(0,0,0,0.05);
-    --shadow-hover: 0 10px 15px rgba(0,0,0,0.1);
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 10px 15px rgba(0, 0, 0, 0.1);
     --font-ui: 'Outfit', sans-serif;
     --font-lyrics: 'Merriweather', serif;
     --header-height: 70px;
@@ -23,7 +25,8 @@ body {
     color: var(--text-color);
     font-family: var(--font-ui);
     -webkit-font-smoothing: antialiased;
-    padding-top: calc(var(--header-height) + 60px); /* Header + Search */
+    padding-top: calc(var(--header-height) + 60px);
+    /* Header + Search */
 }
 
 /* Header & Nav */
@@ -40,7 +43,7 @@ body {
     justify-content: space-between;
     padding: 0 20px;
     z-index: 1000;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.05);
+    box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05);
 }
 
 .logo-area h1 {
@@ -70,13 +73,13 @@ body {
 }
 
 .pill:hover {
-    background-color: rgba(0,0,0,0.03);
+    background-color: rgba(0, 0, 0, 0.03);
 }
 
 .pill.active {
     background-color: var(--secondary-color);
     color: white;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 /* Search */
@@ -134,7 +137,7 @@ body {
     display: flex;
     align-items: center;
     gap: 16px;
-    border: 1px solid rgba(0,0,0,0.02);
+    border: 1px solid rgba(0, 0, 0, 0.02);
 }
 
 .song-card:hover {
@@ -186,7 +189,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 0 20px;
-    border-bottom: 1px solid rgba(0,0,0,0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     z-index: 2001;
 }
 
@@ -234,12 +237,17 @@ body {
     letter-spacing: 1px;
 }
 
+#reader-chord {
+    text-transform: none;
+}
+
 .lyrics-content {
     font-family: var(--font-lyrics);
     font-size: 1.2rem;
     line-height: 2;
     color: var(--text-color);
-    white-space: pre-wrap; /* Preserve line breaks */
+    white-space: pre-wrap;
+    /* Preserve line breaks */
 }
 
 /* Utilities */
@@ -251,11 +259,11 @@ body {
     .song-grid {
         grid-template-columns: 1fr;
     }
-    
+
     .app-header {
         padding: 0 16px;
     }
-    
+
     .pill {
         padding: 6px 12px;
         font-size: 0.8rem;
