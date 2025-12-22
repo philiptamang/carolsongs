@@ -6,6 +6,7 @@ const songs = [
         category: 'English',
         number: 1,
         title: 'Joy to the World',
+        chord: 'Scale: D',
         lyrics: `Joy to the World! the Lord has come; 
 Let earth receive her king;
 Let every heart prepare Him room,
@@ -106,6 +107,7 @@ Glory to the new born King.`
         category: 'English',
         number: 4,
         title: 'O Come All Ye Faithful',
+        chord: 'Scale: G',
         lyrics: `O’ come All Ye faithful, Joyful and Triumphant
 O’ come Ye, O’ come ye to Bethlehem
 Come and behold him born the King of Ages
@@ -136,16 +138,17 @@ Christ the Lord`
         category: 'Hindi',
         number: 1,
         title: 'Mera Prabhu Janma',
-        lyrics: `मेरा प्रभु जन्मा, प्यारा यीशु जन्मा  --- 2
+        chord: 'Scale: G',
+        lyrics: `मेरा प्रभु जन्मा, प्यारा यीशु जन्मा  -- 2
 पापिन तारण कारण, मेरा प्यारा यीशु जन्मा  - 2
 
-मरियम बैठी अपने घर में, आया दूत स्वर्ग से --- 2
+मरियम बैठी अपने घर में, आया दूत स्वर्ग से -- 2
 बोला कँुआरी मरीयम से कि, लो सलाम हमारा जी- 2
 
-मरियम बैठी गौषाले में, राजा बालक चरणी में --- 2
+मरियम बैठी गौषाले में, राजा बालक चरणी में -- 2
 आये गड़रिये दंडवत करने, सारे जग के त्राता को - 2
 
-आगे आगे तारा, पीछे पीछे पंडित लोग    ----- 2
+आगे आगे तारा, पीछे पीछे पंडित लोग    -- 2
 सोना, मुर, लोबान चढ़ाते, करते उसकी महिमा जी - 2`
     },
     {
@@ -153,10 +156,11 @@ Christ the Lord`
         category: 'Hindi',
         number: 2,
         title: 'Aaya Tu Jag Mein',
+        chord: 'Scale: G',
         lyrics: `आया तू जग में उज्यिाला बनके
-आजा तू दिल में मेरे.............हाल्लेलुयाह.........
+आजा तू दिल में मेरे........हाल्लेलुयाह......
 शमा जला दे, ज्योति चमका दे
-दिल में प्रभू जी मेरे........................ 2
+दिल में प्रभू जी मेरे..... 2
 
 बंधन तोडा मौत का, आशा नयी दे गया   - 2
 मुझको कोई डर नहीं, दुनियाँ मेरा घर नहीं - 2
@@ -166,8 +170,8 @@ Christ the Lord`
 चमका जग का तारा जब, भाग्य खुला हमारा तब - 2
 मेरा प्रभु दुनियाँ को बचाने आ गया 
 
-हरदम तुझे मैं भजूँ, भक्ति मैं तेरी करूँ ------ 2
-मेरे लिए मरा तू, मेरे लिए जीया तू ---------2
+हरदम तुझे मैं भजूँ, भक्ति मैं तेरी करूँ ---- 2
+मेरे लिए मरा तू, मेरे लिए जीया तू ----2
 मेरे लिए तूने कुर्बानी दे दिया।`
     },
     {
@@ -175,6 +179,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 3,
         title: 'Gadariyaon Ne Dekha',
+        chord: 'Scale: G',
         lyrics: `गड़रियों ने देखा उजियाला आधी रात - 2
 
 वह बारी बारी गल्ले की करते रखवाली - 2
@@ -201,6 +206,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 4,
         title: 'Yarushalam Shahar Ke',
+        chord: 'Scale: Am',
         lyrics: `यरूशलेम शहर के बेतलेहम गाँव में
 जन्मा बालक यीशु
 उद्धार का द्वार खोल के मुक्ति का संदश लेके 
@@ -218,29 +224,30 @@ Christ the Lord`
 जन्मा राजा यिशु
 
 
-यरूशेलम शहर के .........................................`
+यरूशेलम शहर के ....`
     },
     {
         id: 'hin_5',
         category: 'Hindi',
         number: 5,
         title: 'Ho Gao Re Ho Nacho Re',
+        chord: 'Scale: G',
         lyrics: `हो गाओ रे हो नाचो रे    ---- 2
 अंधेरी जगत में रोशनी दिखाने
 चम्का एक तारा
 सारे जहाँ को राह दिखाने 
 जन्मा यीशु प्यारा
-हो गाओ रे        -------- 2
+हो गाओ रे      ---- 2
 
 चरणी में है जो लेटा
-ईश्वर का है वो बेटा        --- 2
+ईश्वर का है वो बेटा  --- 2
 
 आओ चले करें दर्शन
 हो जाओ खुँशियों में मगन   --- 2
 
 आओ रे गाओ रे झुमो रे नाचो रे
-आओ रे गाओ रे  है ........है...................2
-हो गाओ रे..................................2
+आओ रे गाओ रे  है ........है.....2
+हो गाओ रे.....2
 
 आशा के किरण एक छायी
 जन्मा है नूर लिए कोई       --- 2
@@ -249,16 +256,17 @@ Christ the Lord`
 हो जाओ खुँशियों में मगन   ---- 2
 
 आओ रे गाओ रे झुमो रे नाचो रे
-आओ रे गाओ रे  है ........है...................2
-हो गाओ रे..................................2`
+आओ रे गाओ रे  है .....है......2
+हो गाओ रे.....2`
     },
     {
         id: 'hin_6',
         category: 'Hindi',
         number: 6,
         title: 'Dekho Bahar Leke',
+        chord: 'Scale: G',
         lyrics: `देखो बाहार लेके, खुशियाँ हज़ार लेके
-प्रभु मेरे चरणी में आया               -- 2
+प्रभु मेरे चरणी में आया  -- 2
 यीशु मेरे चरणी में आया
 
 सब कुछ त्यागा प्रभु जी तूने
@@ -269,9 +277,9 @@ Christ the Lord`
 देखो बाहार लेके......
 
 परमपिता के प्रीत यही है
-हर जीवन का रीत यही है         -- 2
+हर जीवन का रीत यही है  -- 2
 अदभुत प्यार देके, पापी का भार लेके
-प्रभु मेरे चरणी में आया            -- 2
+प्रभु मेरे चरणी में आया     -- 2
 
 देखो बाहार लेके......`
     },
@@ -305,6 +313,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 8,
         title: 'Aaj Hamare Prabhu Khrist Ke',
+        chord: 'Scale: G',
         lyrics: `आज हमारे प्रभु ख्रीष्ट के
 जन्म हुआ चरणी में 
 नई आशा मिला है
@@ -313,22 +322,23 @@ Christ the Lord`
 यरूशेलम के बेतलेहम गाँव में
 एक पुत्र जन्मा है
 उद्धार का द्वार खोल के
-यीशु मसीह आया है         -- 2
+यीशु मसीह आया है        -- 2
 
-आज हमारे......................................
+आज हमारे......
  
 उठो जागो संदेश सुनो
 मुक्तिदाता आया है
 तुम्हें हमें जीवनदान देने
 वाला एक ही यीशु है        -- 2
 
-आज हमारे......................................`
+आज हमारे......`
     },
     {
         id: 'hin_9',
         category: 'Hindi',
         number: 9,
         title: 'O Maine Pehle Se Keh Dayi',
+        chord: 'Scale: G/E',
         lyrics: `ओ, मैने पहले से कह दई    
 मसीह मरियम को जायो रे - 2
 
@@ -341,13 +351,14 @@ Christ the Lord`
 3 ये सुन कर के फरिस्ता बोला मै बतलाउ रे
   खुदा बाप की कुदरत, तोपे साया डाले रे
 
-  ओ मैने पहले से ...............................`
+  ओ मैने पहले से ..............`
     },
     {
         id: 'hin_10',
         category: 'Hindi',
         number: 10,
         title: 'Aaya Hai Yeshu Aaya Hai',
+        chord: 'Scale: G',
         lyrics: `आया है यीशु  आया है - २
 मुकत ले साथ आया है - २
 1. जंगल मे मंगल दूत मिल गाते - २
@@ -375,6 +386,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 11,
         title: 'Door Ek Tara Ja Raha Hai',
+        chord: 'Scale: G',
         lyrics: `दूर एक तारा जा रहा है
 पहुचेगा एक दिन बेतलेहम को
 हम भी चलेंगे पीछे उसके 
@@ -397,6 +409,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 12,
         title: 'Le Linha Khrist Avtara',
+        chord: 'Scale: G',
         lyrics: `ले लीन्हा ख्रीष्ट अवतारा 
 मनाओ ख़ुशी, ख़ुशी मनाओ 
 1. यहूदा देश के बेतलेहेम मे
@@ -420,6 +433,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 13,
         title: 'Hai Di Aawaz Farishto Ne',
+        chord: 'Scale: E',
         lyrics: `है दी आवाज़ फरिश्तो ने ज़मी के लोगो को
 उतर आया जहा में अब खुदा इंसान बन के 
 है दी आवाज़ 
@@ -441,6 +455,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 14,
         title: 'Kya Din Khushi Ka Aaya',
+        chord: 'Scale: G',
         lyrics: `क्या दिन खुशी का आया,
 रहमत का बादल छाया,
 दुनिया का मुन्जी आया, आ हा हा हाल्लेलुयाह।
@@ -462,6 +477,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 15,
         title: 'Bethlehem Mein Chamka Sitara',
+        chord: 'Scale: G',
         lyrics: `बैतलहम में चमका सितारा 
 मजूसियों को राह दिखाया -2 
 चरनी में देखो, जन्म लिया है 
@@ -486,6 +502,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 16,
         title: 'Sun Lo Mere Bhaiyon',
+        chord: 'Scale: G',
         lyrics: `सुन लो मेरे भाइयों, मसीहा
 मेरा दुनिया में आया
 सुन लो मेरे बहनों, मसीहा
@@ -512,6 +529,7 @@ Christ the Lord`
         category: 'Hindi',
         number: 17,
         title: 'Yeshu Bula Raha',
+        chord: 'Scale: G',
         lyrics: `यीशु बुला रहा
 यीशु बुला रहा
 तेरा नाम ले ले कर
@@ -586,6 +604,7 @@ Christ the Lord`
         category: 'Nepali',
         number: 1,
         title: 'Suru Ru Ru Hawa Chalyo',
+        chord: 'Scale: C',
         lyrics: `सुरु रु रु...  हवा चल्यो चिसैली रात म -2 
 अन्धकार जगत म जोति छायो, पुर्व म तारा चम्क्यो -2 
 संसार आज खुशी म छ, निन्द्रा त्यागी  जगोव उठव -2
@@ -598,6 +617,7 @@ Christ the Lord`
         category: 'Nepali',
         number: 2,
         title: 'Manisko Awtar Lii',
+        chord: 'Scale: G',
         lyrics: `मनिसको औतार लिई
 जन्मिए आज येशु ख्रीष्ट
 संसारैमा दर्साउनलाई
@@ -607,7 +627,7 @@ Christ the Lord`
 संसारैको रिती रिवाजमा
 सुनी राख, बुझी राख
 ख्रीष्ट हुन, पापीको साहारा
-मनिसको............................
+मनिसको........
 
 स्र्वाग मुनी संसार भरमा पनि
 कुनै अरू नामै छैना भनी
@@ -619,7 +639,7 @@ Christ the Lord`
         category: 'Nepali',
         number: 3,
         title: 'Janmiye Yeshu Raja',
-        lyrics: `जन्मिए येशु राजा..............
+        lyrics: `जन्मिए येशु राजा...........
 बेथलहेमको गाईको गोठैमा ।  ---2
 
 ईश्वर विहिन आशा रहितलाई
@@ -631,7 +651,7 @@ Christ the Lord`
 आए येशु शांति दिनलाई	-- 2
 
 अंधकारमा जीवनेहरूलाई
-आफनै पनमा हिड़नेहरूलाई	  --- 2
+आफनै पनमा हिड़नेहरूलाई  --- 2
 आए येशु ज्योति बनेर	--- 2`
     },
     {
@@ -676,6 +696,7 @@ Christ the Lord`
         category: 'Nepali',
         number: 6,
         title: 'Dhintang Tang Dhintang Tang',
+        chord: 'Scale: G/E',
         lyrics: `धिन्तांड तांड धिंतांड तांड मादल बज्यो	- 2
 हा हा लौ है हेर, बेथलेहम को गाईको गोठमा
 जन्मिए है येशु राजा (हेर लौ हेर है हेर - 2)
@@ -720,6 +741,7 @@ Christ the Lord`
         category: 'Nepali',
         number: 8,
         title: 'Herana Aakashma Tarako Ujyalo',
+        chord: 'Scale: G',
         lyrics: `हेरन आकाशमा ताराको उज्यालो
 नवजात प्रभुको दर्शन गर्न नगर बियाँलो
 
@@ -738,6 +760,7 @@ Christ the Lord`
         category: 'Nepali',
         number: 9,
         title: 'Uthi Hera Aakashaima',
+        chord: 'Scale: C',
         lyrics: `उठिहेर आकाशैमा नयाँ तारा उदाएको
 सुनी हेर बताशैमा नयाँ संदेश ल्याएको
 आनदले पूर्ण यो शांतिले पूर्ण यो
@@ -826,13 +849,14 @@ Christ the Lord`
 उनि हुन् हाम्रो मुक्तिामा दाता
 परमेश्वर तारणहार		  - 2
 
-सुन सुन.................`
+सुन सुन.......`
     },
     {
         id: 'nep_13',
         category: 'Nepali',
         number: 13,
         title: 'Chiso Chiso Hawama',
+        chord: 'Scale: D',
         lyrics: `चिसो चिसो हावामा न्यानो माया बोकेर
 येशु राजा आएका छन् है उद्धार लिएर	-2
 
@@ -864,6 +888,7 @@ Christ the Lord`
         category: 'Nepali',
         number: 14,
         title: 'Aayyo Huru Hur Aayyo',
+        chord: 'Scale: G/A',
         lyrics: `आय्यो हुरु हुर आय्यो -२ 
 सबैलै सुनौना, मनैमा गुनौना -२ 
 घर घर नाच्दै आय्यो, घर घर गाओदै आय्यो
@@ -925,10 +950,10 @@ Hum ye dil se kehte hain`
         category: 'Wishes',
         number: 2,
         title: 'We Wish You a Merry Christmas',
-        lyrics: `We wish you a Merry Christmas------------3
+        lyrics: `We wish you a Merry Christmas------3
 And Happy New Year
 
-Bada Din Mubarak........................3
+Bada Din Mubarak......3
 aur naya saal bhi
 
 Original Version
@@ -967,6 +992,7 @@ const decreaseFontBtn = document.getElementById('decrease-font');
 const readerTitle = document.getElementById('reader-title');
 const readerNumber = document.getElementById('reader-number');
 const readerCategory = document.getElementById('reader-category');
+const readerChord = document.getElementById('reader-chord');
 const readerLyrics = document.getElementById('reader-lyrics');
 
 // Initialization
@@ -1044,6 +1070,7 @@ function openReader(song) {
     readerTitle.textContent = song.title;
     readerNumber.textContent = `#${song.number}`;
     readerCategory.textContent = song.category;
+    readerChord.textContent = song.chord ? ` | ${song.chord}` : '';
     readerLyrics.textContent = song.lyrics;
 
     readerView.classList.remove('hidden');
