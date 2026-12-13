@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shalom-carol-v2';
+const CACHE_NAME = 'shalom-carol-v5';
 
 const CORE_ASSETS = [
     './',

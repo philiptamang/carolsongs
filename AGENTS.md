@@ -18,7 +18,7 @@ A zero-build, mobile-first static web application for browsing and reading Chris
 ├── styles.css            # Theme variables, responsive grid, slide-in reader, mobile breakpoint (<=480px)
 ├── app.js                # Embedded `songs` dataset, UI state/rendering logic, and SW registration
 ├── manifest.webmanifest  # PWA web app manifest (standalone display, theme/bg colors, icons)
-├── sw.js                 # Service worker (`shalom-carol-v2`) precaching shell + caching Google Fonts
+├── sw.js                 # Service worker (`shalom-carol-v5`) precaching shell + caching Google Fonts
 ├── icons/                # App icons (icon.svg, icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png)
 ├── README.md             # Project summary and run instructions
 ├── LICENSE               # License file
@@ -58,7 +58,7 @@ Each entry in `const songs = [...]` has:
 ## Coding Guidelines for Agents
 
 1. **Preserve zero-build simplicity:** Keep the app plain HTML/CSS/JS unless the user explicitly requests tooling, a framework, or a build step.
-2. **Maintain CSS tokens:** Reuse `:root` variables (`--bg-color`, `--text-color`, `--primary-color`, `--secondary-color`, `--card-bg`, `--font-ui`, `--font-lyrics`, `--header-height`, `--radius`) in `styles.css`. Remember `body` has `padding-top: calc(var(--header-height) + 60px)` to clear the fixed header and search bar.
+2. **Maintain CSS tokens:** Reuse `:root` variables (`--bg-color`, `--text-color`, `--primary-color`, `--secondary-color`, `--card-bg`, `--font-ui`, `--font-lyrics`, `--header-height`, `--radius`) in `styles.css`. `.top-chrome` uses `position: sticky; top: 0` so `#install-banner`, `.app-header`, and `.search-container` stay pinned without manual `body` top padding.
 3. **Careful with `app.js` edits:** `app.js` is ~1,210 lines with lyrics in the top ~1,072 lines. Search for section comments (`// Song Data`, `// State`, `// Rendering`, `// Reader Logic`, `// Register Service Worker`) rather than loading the entire lyrics dataset into context when modifying logic.
 4. **Adding/updating songs:** Keep per-category `number` values sequential, `id` values unique, and `lyrics` formatted with plain newlines (`.lyrics-content` relies on `white-space: pre-wrap`).
 5. **PWA cache versioning (`sw.js`):** Bump `CACHE_NAME` in `sw.js` whenever updating cached shell assets (`index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `icons/*`) so returning PWA users receive updates cleanly. Service worker registration in `app.js` skips `file://` origins.

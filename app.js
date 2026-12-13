@@ -1077,8 +1077,15 @@ and a time of good Cheer.`
 let state = {
     currentCategory: document.querySelector('.pill.active')?.dataset.lang || 'English',
     searchQuery: '',
-    fontSize: 1.2 // rem
+    fontSize: 1.2, // rem
+    isReaderOpen: false
 };
+
+let deferredInstallPrompt = null;
+let installBannerDismissed = false;
+let exitArmed = false;
+let exitTimer = null;
+let toastTimer = null;
 
 // DOM Elements
 const songListEl = document.getElementById('song-list');
@@ -1088,6 +1095,10 @@ const readerView = document.getElementById('reader-view');
 const backBtn = document.getElementById('back-btn');
 const increaseFontBtn = document.getElementById('increase-font');
 const decreaseFontBtn = document.getElementById('decrease-font');
+const installBanner = document.getElementById('install-banner');
+const installBtn = document.getElementById('install-btn');
+const installDismissBtn = document.getElementById('install-dismiss-btn');
+const appToast = document.getElementById('app-toast');
 
 // Reader Elements
 const readerTitle = document.getElementById('reader-title');
@@ -1100,6 +1111,8 @@ const readerLyrics = document.getElementById('reader-lyrics');
 function init() {
     renderList();
     setupEventListeners();
+    setupInstallPrompt();
+    setupBackNavigation();
 }
 
 // Event Listeners
@@ -1129,11 +1142,150 @@ function setupEventListeners() {
     });
 
     // Back Button
-    backBtn.addEventListener('click', closeReader);
+    backBtn.addEventListener('click', requestCloseReader);
 
     // Font Size Controls
     increaseFontBtn.addEventListener('click', () => adjustFontSize(0.1));
     decreaseFontBtn.addEventListener('click', () => adjustFontSize(-0.1));
+}
+
+// Toast Notification
+function showToast(message, duration = 2000) {
+    if (!appToast) return;
+    appToast.textContent = message;
+    appToast.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        appToast.classList.add('hidden');
+    }, duration);
+}
+
+// PWA Install Banner (Web Only)
+function isRunningAsPwa() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.navigator.standalone === true ||
+        document.referrer.startsWith('android-app://');
+}
+
+function updateInstallBannerVisibility() {
+    if (!installBanner) return;
+    if (isRunningAsPwa() || installBannerDismissed) {
+        installBanner.classList.add('hidden');
+        document.documentElement.classList.remove('show-install-banner');
+    } else {
+        installBanner.classList.remove('hidden');
+        document.documentElement.classList.add('show-install-banner');
+    }
+}
+
+function setupInstallPrompt() {
+    updateInstallBannerVisibility();
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        updateInstallBannerVisibility();
+    });
+
+    window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        installBannerDismissed = true;
+        updateInstallBannerVisibility();
+    });
+
+    const displayModeQuery = window.matchMedia('(display-mode: standalone)');
+    if (displayModeQuery.addEventListener) {
+        displayModeQuery.addEventListener('change', updateInstallBannerVisibility);
+    }
+
+    if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                deferredInstallPrompt = null;
+                if (outcome === 'accepted') {
+                    installBannerDismissed = true;
+                    updateInstallBannerVisibility();
+                }
+                return;
+            }
+
+            const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (isIos) {
+                showToast('Tap Share and choose "Add to Home Screen" to install.', 4000);
+            } else {
+                showToast('Use your browser menu to install or add to Home screen.', 4000);
+            }
+        });
+    }
+
+    if (installDismissBtn) {
+        installDismissBtn.addEventListener('click', () => {
+            installBannerDismissed = true;
+            updateInstallBannerVisibility();
+        });
+    }
+}
+
+// Mobile Back Button Handling
+function armHomeBackGuard() {
+    if (state.isReaderOpen) return;
+    if (history.state?.role !== 'guard' && history.state?.role !== 'reader') {
+        history.pushState({ view: 'home', role: 'guard' }, '');
+    }
+}
+
+function disarmExitPrompt() {
+    if (!exitArmed) return;
+    exitArmed = false;
+    clearTimeout(exitTimer);
+    if (appToast) {
+        appToast.classList.add('hidden');
+    }
+    armHomeBackGuard();
+}
+
+function setupBackNavigation() {
+    if (!history.state || !history.state.role) {
+        history.replaceState({ view: 'home', role: 'base' }, '');
+    }
+    armHomeBackGuard();
+
+    const ensureGuardOnInteraction = () => {
+        if (exitArmed) {
+            disarmExitPrompt();
+        } else if (!state.isReaderOpen && history.state?.role === 'base') {
+            armHomeBackGuard();
+        }
+    };
+
+    document.addEventListener('pointerdown', ensureGuardOnInteraction, { passive: true });
+    document.addEventListener('keydown', ensureGuardOnInteraction, { passive: true });
+
+    window.addEventListener('popstate', (event) => {
+        if (state.isReaderOpen) {
+            closeReaderUI();
+            armHomeBackGuard();
+            return;
+        }
+
+        if (event.state?.role === 'base') {
+            if (!exitArmed) {
+                exitArmed = true;
+                showToast('Press back again to exit', 2000);
+                clearTimeout(exitTimer);
+                exitTimer = setTimeout(() => {
+                    exitArmed = false;
+                    if (!state.isReaderOpen && history.state?.role === 'base') {
+                        armHomeBackGuard();
+                    }
+                }, 2000);
+            }
+        }
+    });
 }
 
 // Rendering
@@ -1174,6 +1326,12 @@ function openReader(song) {
     readerChord.textContent = song.chord ? ` | ${song.chord}` : '';
     readerLyrics.textContent = song.lyrics;
 
+    if (!state.isReaderOpen) {
+        armHomeBackGuard();
+        history.pushState({ view: 'reader', role: 'reader', songId: song.id }, '');
+    }
+    state.isReaderOpen = true;
+
     readerView.classList.remove('hidden');
     // Small timeout to allow display:block to apply before transform
     requestAnimationFrame(() => {
@@ -1181,10 +1339,22 @@ function openReader(song) {
     });
 }
 
-function closeReader() {
+function requestCloseReader() {
+    if (!state.isReaderOpen) return;
+    if (history.state?.role === 'reader') {
+        history.back();
+    } else {
+        closeReaderUI();
+    }
+}
+
+function closeReaderUI() {
+    state.isReaderOpen = false;
     readerView.classList.remove('active');
     setTimeout(() => {
-        readerView.classList.add('hidden');
+        if (!state.isReaderOpen) {
+            readerView.classList.add('hidden');
+        }
     }, 300); // Match transition duration
 }
 
